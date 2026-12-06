@@ -1,7 +1,7 @@
 [project]
 name = "fintech-market-pipeline"
 version = "0.1.0"
-description = "Add your description here"
+description = "Pipeline ETL multi-fuente de datos financieros (cripto, divisas y tasas bancarias) hacia Amazon Redshift"
 readme = "README.md"
 authors = [
     { name = "gabycosta04", email = "ccosta@frba.utn.edu.ar" }
@@ -9,13 +9,18 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "pandas>=3.1.2",
+    "psycopg2-binary>=2.9.13",
     "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
     "requests>=2.34.2",
 ]
 
 [project.scripts]
-fintech-market-pipeline = "fintech_market_pipeline:main"
+fintech-pipeline = "fintech_pipeline.main:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "fintech_pipeline"
