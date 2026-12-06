@@ -1,7 +1,7 @@
 """Extracción incremental de velas horarias desde la API pública de Binance"""
 
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -44,7 +44,7 @@ def fetch_symbol_klines(
     """Descarga velas de un símbolo en el rango [start_date, end_date) en UTC."""
     start_ms = int(
         datetime.strptime(start_date, "%Y-%m-%d")
-        .replace(tzinfo=timezone.utc)
+        .replace(tzinfo=UTC)
         .timestamp()
         * 1000
     )
@@ -52,7 +52,7 @@ def fetch_symbol_klines(
     end_ms = (
         int(
             datetime.strptime(end_date, "%Y-%m-%d")
-            .replace(tzinfo=timezone.utc)
+            .replace(tzinfo=UTC)
             .timestamp()
             * 1000
         )

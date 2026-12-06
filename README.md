@@ -7,6 +7,7 @@ Data Application end-to-end para la ingesta, transformación y modelado de datos
 - **Staging:** Archivos `.parquet` locales en `data/staging/binance/`.
 - **Transformación:** Limpieza, casteo de tipos, deduplicación por `(symbol, open_time_utc)` y métricas derivadas (`price_change_pct`, `intraday_range_pct`) en Pandas.
 - **Destino (DW):** Amazon Redshift (`"<REDSHIFT_SCHEMA>"."raw_binance_klines"`), con carga **idempotente** por ventana temporal (`DELETE` de la ventana + `INSERT` transaccional).
+- **Calidad y CI/CD:** Tests unitarios con `pytest`, linting con `ruff` y pipeline automático en GitHub Actions por cada PR y push a `main`.
 - **Próximas fuentes:** Frankfurter API (divisas fiat) y ArgentinaDatos API (tasas de plazos fijos por banco para modelado SCD Tipo 2).
 
 ## Decisiones de diseño
@@ -17,17 +18,22 @@ Data Application end-to-end para la ingesta, transformación y modelado de datos
 ## Estructura del proyecto
 ```text
 fintech-market-pipeline/
+├── .github/
+│   └── workflows/
+│       └── ci.yml           # CI/CD en GitHub Actions (ruff, pytest y uv build)
 ├── src/
 │   └── fintech_pipeline/
-│       ├── config.py      # Constantes y lectura de credenciales desde .env
-│       ├── extract.py     # Extracción con exponential backoff y guardado en Parquet
-│       ├── transform.py   # Limpieza, tipado y métricas derivadas
-│       ├── load.py        # Creación de tabla y carga idempotente en Redshift
-│       └── main.py        # Punto de entrada CLI
+│       ├── config.py        # Constantes y lectura de credenciales desde .env
+│       ├── extract.py       # Extracción con exponential backoff y guardado en Parquet
+│       ├── transform.py     # Limpieza, tipado y métricas derivadas
+│       ├── load.py          # Creación de tabla y carga idempotente en Redshift
+│       └── main.py          # Punto de entrada CLI
+├── tests/
+│   └── test_transform.py    # Tests unitarios de transformaciones con pytest
 ├── scripts/
-│   └── check_redshift.py  # Script auxiliar para validar conteos y unicidad en Redshift
-├── .env.example           # Plantilla de variables de entorno (sin credenciales)
-└── pyproject.toml         # Dependencias y empaquetado con uv
+│   └── check_redshift.py    # Script auxiliar para validar conteos y unicidad en Redshift
+├── .env.example             # Plantilla de variables de entorno (sin credenciales)
+└── pyproject.toml           # Dependencias y empaquetado con uv
 ```
 
 ## Requisitos previos
@@ -49,4 +55,13 @@ uv run fintech-pipeline --start-date 2026-12-03 --end-date 2026-12-05
 
 # 4. Validar conteos y ausencia de duplicados en Redshift
 uv run python scripts/check_redshift.py
+```
+
+## Tests y calidad de código
+```bash
+# Correr tests unitarios
+uv run pytest -v
+
+# Correr linter
+uv run ruff check .
 ```

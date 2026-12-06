@@ -1,6 +1,6 @@
 """Transformación y limpieza de velas horarias de Binance."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pandas as pd
 
@@ -60,7 +60,7 @@ def transform_klines(df_raw: pd.DataFrame) -> pd.DataFrame:
     # Métricas derivadas básicas (estado A -> estado B)
     df["price_change_pct"] = ((df["close_price"] - df["open_price"]) / df["open_price"]) * 100
     df["intraday_range_pct"] = ((df["high_price"] - df["low_price"]) / df["open_price"]) * 100
-    df["ingested_at_utc"] = datetime.now(timezone.utc).replace(tzinfo=None)
+    df["ingested_at_utc"] = datetime.now(UTC).replace(tzinfo=None)
 
     final_columns = [
         "symbol",
