@@ -33,7 +33,7 @@ KLINE_COLUMNS = [
 # --- Frankfurter (Divisas fiat diarias) ---
 FRANKFURTER_BASE_URL = "https://api.frankfurter.dev/v2/rates"
 FRANKFURTER_BASE_CURRENCY = "USD" #=> moneda actual utilizada
-FRANKFURTER_QUOTES = ["EUR", "BRL", "GBP", "JPY", "CHF"]
+FRANKFURTER_QUOTES = ["ARS", "CLP", "BRL", "EUR", "GBP", "JPY", "CHF"]
 
 # --- ArgentinaDatos (Tasas de plazo fijo por banco) ---
 ARGENTINADATOS_PLAZO_FIJO_URL = (
