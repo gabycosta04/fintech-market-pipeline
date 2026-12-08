@@ -56,6 +56,12 @@ fintech-market-pipeline/
 └── pyproject.toml             # Dependencias, empaquetado con uv y configuración de pytest
 ```
 
+## Arquitectura de datos actual
+<img width="1882" height="1388" alt="Arquitectura de datos" src="https://github.com/user-attachments/assets/8b1eb070-0b1c-4cfe-88a9-46a11fdf352f" />
+
+
+
+
 ## Requisitos previos
 
 * Docker Desktop (con al menos 4 GB de RAM asignados)
