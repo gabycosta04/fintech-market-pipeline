@@ -44,17 +44,6 @@ Data Application end-to-end bajo arquitectura **ELT** para la ingesta, modelado 
 * **Orquestación:** DAG `elt_mercado_fintech` en Apache Airflow 3.4 (`LocalExecutor`). Ejecuta la extracción y carga Bronze de las 3 APIs **en paralelo** y luego dispara `dbt build` (`seed` + `run` + `snapshot` + `test`).
 * **Calidad y CI/CD:** Tests unitarios en Python (`pytest`), linting (`ruff`) y empaquetado (`uv build`) en GitHub Actions; tests de calidad de datos en Redshift mediante `dbt test` (tests genéricos + test singular de negocio).
 
-## Evidencia de ejecución y linaje
-
-### Orquestación en Airflow 3 (`elt_mercado_fintech`)
-![Grafo del DAG elt_mercado_fintech en Airflow 3](docs/images/airflow_dag_graph.png)
-
-### Linaje de datos en `dbt docs`
-![Grafo de linaje de dbt desde Bronze hasta Data Marts](docs/images/dbt_lineage_graph.png)
-
-### Resultados analíticos en Amazon Redshift (DBeaver)
-![Consulta de vistas finales en DBeaver sobre Redshift](docs/images/dbeaver_marts.png)
-
 ## Fuentes de datos (Capa Bronze)
 
 | Fuente | Endpoint | Frecuencia | Tabla Bronze (`raw_*`) | Datos principales |
