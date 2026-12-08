@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_fecha
+    description: "Dimensión calendario conformada para unir las 3 fuentes financieras."
+    columns:
+      - name: fecha_key
+        tests: [unique, not_null]
+      - name: fecha
+        tests: [unique, not_null]
+
+  - name: dim_activos
+    description: "Catálogo de activos cripto, stablecoins y divisas fiat."
+    columns:
+      - name: activo_key
+        tests: [unique, not_null]
+      - name: tipo_activo
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["cripto", "stablecoin", "fiat"]
+
+  - name: dim_bancos_tasas_scd2
+    description: "Dimensión SCD Tipo 2 con el historial de tasas TNA de plazos fijos por entidad bancaria."
+    columns:
+      - name: banco_tasa_key
+        tests: [unique, not_null]
+      - name: entidad
+        tests: [not_null]
+      - name: es_vigente
+        tests: [not_null]
+
+  - name: fct_velas_cripto
+    description: "Tabla de hechos horaria de velas cripto (1 fila por par y hora UTC)."
+    columns:
+      - name: vela_key
+        tests: [unique, not_null]
+      - name: fecha_key
+        tests: [not_null]
+      - name: precio_cierre
+        tests: [not_null]
+
+  - name: fct_tipos_cambio_fiat
+    description: "Tabla de hechos diaria de tipos de cambio oficiales desde Frankfurter."
+    columns:
+      - name: tipo_cambio_key
+        tests: [unique, not_null]
+      - name: tipo_cambio
+        tests: [not_null]
