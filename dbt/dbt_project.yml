@@ -1,0 +1,29 @@
+name: fintech_dbt
+version: "1.0.0"
+profile: fintech_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  fintech_dbt:
+    +meta:
+      owner: data-engineering
+    staging:
+      +materialized: view
+      +tags: ["staging", "silver"]
+    intermediate:
+      +materialized: ephemeral
+      +tags: ["intermediate", "silver"]
+    marts:
+      core:
+        +materialized: table
+        +tags: ["marts", "estrella"]
+      negocio:
+        +materialized: view
+        +tags: ["marts", "gold", "negocio"]

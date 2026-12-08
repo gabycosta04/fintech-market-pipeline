@@ -20,3 +20,8 @@ data/
 
 # Logs de Airflow
 logs/
+
+# Artefactos de dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/

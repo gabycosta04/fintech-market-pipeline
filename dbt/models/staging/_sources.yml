@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: "{{ env_var('REDSHIFT_SCHEMA') }}"
+    description: "Tablas crudas cargadas por Airflow desde Binance, Frankfurter y ArgentinaDatos."
+    tables:
+      - name: raw_binance_velas
+        description: "Velas horarias OHLCV de Binance."
+      - name: raw_frankfurter_divisas
+        description: "Tipos de cambio fiat diarios oficiales desde Frankfurter v2."
+      - name: raw_argentinadatos_plazo_fijo
+        description: "Snapshots diarios de tasas TNA de plazos fijos por cada banco a nivel nacional"

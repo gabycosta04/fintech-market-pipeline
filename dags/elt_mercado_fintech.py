@@ -109,10 +109,20 @@ def elt_mercado_fintech() -> None:
             df, get_redshift_config(), meta["snapshot_date"]
         )
 
-    # Ejecución en paralelo de las 3 fuentes hacia Bronze
-    cargar_binance_bronze(extraer_binance())
-    cargar_frankfurter_bronze(extraer_frankfurter())
-    cargar_argentinadatos_bronze(extraer_argentinadatos())
+    @task.bash
+    def ejecutar_dbt_build() -> str:
+        """Ejecuta seed, staging, snapshot SCD2, marts y tests de calidad en Redshift."""
+        return (
+            "cd /opt/airflow/dbt && "
+            "/opt/airflow/dbt_venv/bin/dbt build --profiles-dir /opt/airflow/dbt"
+        )
+
+    # Ejecución en paralelo de las 3 fuentes Bronze -> transformación y tests con dbt
+    carga_binance = cargar_binance_bronze(extraer_binance())
+    carga_frankfurter = cargar_frankfurter_bronze(extraer_frankfurter())
+    carga_argentinadatos = cargar_argentinadatos_bronze(extraer_argentinadatos())
+
+    [carga_binance, carga_frankfurter, carga_argentinadatos] >> ejecutar_dbt_build()
 
 
 elt_mercado_fintech()

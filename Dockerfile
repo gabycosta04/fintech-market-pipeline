@@ -7,3 +7,8 @@ RUN pip install --no-cache-dir \
     psycopg2-binary \
     python-dotenv \
     requests
+
+# Entorno aislado para dbt-core + dbt-redshift => para no tener conflicos coon los DAGS de Airflow
+RUN python -m venv /opt/airflow/dbt_venv && \
+    /opt/airflow/dbt_venv/bin/pip install --no-cache-dir --upgrade pip && \
+    /opt/airflow/dbt_venv/bin/pip install --no-cache-dir dbt-core dbt-redshift
