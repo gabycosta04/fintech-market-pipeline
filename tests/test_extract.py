@@ -1,8 +1,10 @@
 """Tests unitarios para el parsing estructural (capa Bronze) de las 3 APIs."""
 
+from pathlib import Path
+
 import pandas as pd
 import pytest
-from pathlib import Path
+
 from fintech_pipeline.extract import (
     parse_argentinadatos_plazo_fijo,
     parse_binance_klines,
