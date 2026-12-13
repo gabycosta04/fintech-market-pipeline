@@ -2,7 +2,7 @@
 
 Data Application end-to-end bajo arquitectura **ELT** para la ingesta, modelado dimensional y exposición analítica de datos financieros multi-fuente (cripto, divisas fiat internacionales y tasas de plazos fijos bancarios) sobre **Amazon Redshift**, orquestada con **Apache Airflow 3.4**, **dbt Core** y **Docker Compose**.
 
-> **Video de demostración:** _(agregar enlace no listado de YouTube / Drive / Loom)_  
+> **Video de demostración:** [Ver video de demostración](https://drive.google.com/file/d/1gncJaxFYM4W9Xm1Di2xUK2LfcRFoSMe_/view?usp=sharing) 
 > **Documentación técnica detallada:** ver [`docs/DECISIONS.md`](docs/DECISIONS.md) (parámetros de APIs, diccionario de capas y decisiones de arquitectura).
 
 ## Problema que resuelve
