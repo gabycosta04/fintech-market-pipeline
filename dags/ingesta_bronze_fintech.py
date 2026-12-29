@@ -22,6 +22,8 @@ from fintech_pipeline.load import (
     load_frankfurter_bronze,
 )
 
+from airflow.timetables.interval import CronDataIntervalTimetable
+
 STAGING_DIR = Path("/opt/airflow/data/staging")
 BRONZE_READY_ASSET = Asset("fintech://redshift/bronze_ready")
 
@@ -41,7 +43,7 @@ def _resolve_window(
 @dag(
     dag_id="ingesta_bronze_fintech",
     description="Extrae 3 APIs financieras en paralelo, carga Redshift Bronze, valida calidad y dispara dbt.",
-    schedule="@daily",
+    schedule=CronDataIntervalTimetable("0 0 * * *", timezone="UTC"),
     start_date=datetime(2026, 12, 1),
     catchup=False,
     default_args={

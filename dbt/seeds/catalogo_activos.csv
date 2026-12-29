@@ -1,0 +1,11 @@
+codigo_activo,nombre_activo,tipo_activo,moneda_base,moneda_cotizada
+BTCUSDT,Bitcoin / Tether USD,cripto,BTC,USDT
+ETHUSDT,Ethereum / Tether USD,cripto,ETH,USDT
+SOLUSDT,Solana / Tether USD,cripto,SOL,USDT
+USDTARS,Dólar Cripto (USDT / ARS),stablecoin,USDT,ARS
+ARS,Peso Argentino,fiat,USD,ARS
+EUR,Euro,fiat,USD,EUR
+BRL,Real Brasileño,fiat,USD,BRL
+GBP,Libra Esterlina,fiat,USD,GBP
+JPY,Yen Japonés,fiat,USD,JPY
+CHF,Franco Suizo,fiat,USD,CHF

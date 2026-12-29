@@ -17,6 +17,8 @@ wheels/
 data/
 *.parquet
 *.csv
+*.csv
+!dbt/seeds/*.csv
 
 # Logs de Airflow
 logs/
