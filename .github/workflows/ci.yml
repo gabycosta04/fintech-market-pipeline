@@ -38,3 +38,14 @@ jobs:
 
       - name: Empaquetar proyecto
         run: uv build
+
+      - name: Validar compilación de proyecto dbt (dbt parse)
+        env:
+          REDSHIFT_HOST: dummy.redshift.amazonaws.com
+          REDSHIFT_PORT: "5439"
+          REDSHIFT_DB: dummy_db
+          REDSHIFT_SCHEMA: dummy_schema
+          REDSHIFT_USER: dummy_user
+          REDSHIFT_PASSWORD: dummy_password
+        run: |
+          uvx --from dbt-redshift --with dbt-core dbt parse --project-dir dbt --profiles-dir dbt

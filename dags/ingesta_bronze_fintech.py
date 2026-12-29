@@ -131,6 +131,12 @@ def ingesta_bronze_fintech() -> None:
         cfg = get_redshift_config()
         start_date = str(res_binance["start_date"])
         end_date = str(res_binance["end_date"])
+        # Calcular cuántas horas (velas) se esperan por par en la ventana [start_date, end_date)
+        dias_ventana = (
+            datetime.strptime(end_date, "%Y-%m-%d")
+            - datetime.strptime(start_date, "%Y-%m-%d")
+        ).days
+        velas_esperadas_por_par = dias_ventana * 24
 
         with (
             psycopg2.connect(
@@ -141,19 +147,37 @@ def ingesta_bronze_fintech() -> None:
                 password=cfg.password,
             ) as conn,
             conn.cursor() as cur,
-            ):
-                # 1. Binance: debe haber velas en la ventana y ningún precio <= 0
+        ):
+                # 1. Binance: verificar 24 velas/día por cada par configurado y ningún precio <= 0
                 cur.execute(
-                    f'SELECT COUNT(*), SUM(CASE WHEN precio_apertura <= 0 OR precio_cierre <= 0 THEN 1 ELSE 0 END) '
+                    f'SELECT par_cripto, COUNT(*), '
+                    f'SUM(CASE WHEN precio_apertura <= 0 OR precio_cierre <= 0 THEN 1 ELSE 0 END) '
                     f'FROM "{cfg.schema}"."{TABLA_BINANCE}" '
-                    f'WHERE fecha_apertura_utc >= %s AND fecha_apertura_utc < %s;',
+                    f'WHERE fecha_apertura_utc >= %s AND fecha_apertura_utc < %s '
+                    f'GROUP BY par_cripto;',
                     (start_date, end_date),
                 )
-                binance_cnt, binance_bad = cur.fetchone()
-                if not binance_cnt or binance_cnt == 0:
-                    raise ValueError(f"Bronze inválido: 0 filas en {TABLA_BINANCE} para [{start_date}, {end_date}).")
-                if binance_bad and binance_bad > 0:
-                    raise ValueError(f"Bronze inválido: {binance_bad} filas con precios <= 0 en {TABLA_BINANCE}.")
+                filas_binance = cur.fetchall()
+                conteo_por_par = {par: cnt for par, cnt, _ in filas_binance}
+                precios_invalidos = sum(bad or 0 for _, _, bad in filas_binance)
+
+                if precios_invalidos > 0:
+                    raise ValueError(
+                        f"Bronze inválido: {precios_invalidos} filas con precios <= 0 en {TABLA_BINANCE}."
+                    )
+
+                faltantes = [
+                    f"{par} ({conteo_por_par.get(par, 0)}/{velas_esperadas_por_par})"
+                    for par in DEFAULT_SYMBOLS
+                    if conteo_por_par.get(par, 0) < velas_esperadas_por_par
+                ]
+                if faltantes:
+                    raise ValueError(
+                        f"Bronze incompleto en {TABLA_BINANCE} para [{start_date}, {end_date}): "
+                        f"pares con velas faltantes -> {', '.join(faltantes)}"
+                    )
+
+                binance_cnt = sum(conteo_por_par.values())
 
                 # 2. Frankfurter: en fines de semana puede ser 0, pero nunca tipo_cambio <= 0
                 cur.execute(

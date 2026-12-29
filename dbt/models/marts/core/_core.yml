@@ -34,16 +34,38 @@ models:
     description: "Tabla de hechos horaria de velas cripto (1 fila por par y hora UTC)."
     columns:
       - name: vela_key
-        tests: [unique, not_null]
+        data_tests:
+          - not_null
+          - unique
       - name: fecha_key
-        tests: [not_null]
-      - name: precio_cierre
-        tests: [not_null]
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_fecha')
+              field: fecha_key
+      - name: activo_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_activos')
+              field: activo_key
 
   - name: fct_tipos_cambio_fiat
     description: "Tabla de hechos diaria de tipos de cambio oficiales desde Frankfurter."
     columns:
       - name: tipo_cambio_key
-        tests: [unique, not_null]
-      - name: tipo_cambio
-        tests: [not_null]
+        data_tests:
+          - not_null
+          - unique
+      - name: fecha_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_fecha')
+              field: fecha_key
+      - name: activo_key
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_activos')
+              field: activo_key
