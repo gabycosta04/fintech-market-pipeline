@@ -6,6 +6,7 @@ from pathlib import Path
 import pandas as pd
 import psycopg2
 from airflow.sdk import Asset, dag, task
+from airflow.timetables.interval import CronDataIntervalTimetable
 
 from fintech_pipeline.config import DEFAULT_SYMBOLS, get_redshift_config
 from fintech_pipeline.extract import (
@@ -21,8 +22,6 @@ from fintech_pipeline.load import (
     load_binance_bronze,
     load_frankfurter_bronze,
 )
-
-from airflow.timetables.interval import CronDataIntervalTimetable
 
 STAGING_DIR = Path("/opt/airflow/data/staging")
 BRONZE_READY_ASSET = Asset("fintech://redshift/bronze_ready")
